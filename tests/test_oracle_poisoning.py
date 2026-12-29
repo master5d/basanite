@@ -24,7 +24,8 @@ ADAPTER = ("def random_workload(rng, shape):\n    return [[rng.randrange(9) for 
 
 def git(root, *args):
     return subprocess.run(["git", "-C", str(root), "-c", "user.name=T", "-c", "user.email=t@example.invalid",
-                           "-c", "commit.gpgsign=false", "-c", "core.autocrlf=false", *args],
+                           "-c", "commit.gpgsign=false", "-c", "core.autocrlf=false",
+                           "-c", "maintenance.auto=false", *args],      # its lock file would come and go while a copy is made
                           check=True, capture_output=True, text=True, timeout=30).stdout.strip()
 
 
